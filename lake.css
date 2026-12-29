@@ -64,7 +64,7 @@ button svg, a svg { pointer-events: none }
 .logo { justify-self: start }
 .logo img { width: clamp(52px, 4.9vw, 76px) }
 .mast a, .tabs a, .foot .brand { display: inline-flex; align-items: center; color: inherit; text-decoration: none }
-.mast nav { display: flex; align-items: center; gap: clamp(22px, 3.1vw, 54px) }
+.mast nav { display: flex; align-items: center; gap: clamp(19px, 2.65vw, 48px) }
 .mast nav a { min-height: 44px }
 .mast nav a:is(:hover, :focus-visible), .tabs a:hover, .version a:hover { text-decoration: underline; text-decoration-thickness: 2px }
 .stroke {
@@ -140,11 +140,11 @@ button svg, a svg { pointer-events: none }
 .lead { margin: 0 auto; max-width: 59ch; text-align: center; text-wrap: balance }
 .islands, .download { position: relative; isolation: isolate; padding: var(--space) 0 }
 .islands { background: var(--paper); color: var(--ink); --rule: #17464e42 }
-.islands::before, .islands::after {
+.islands::before, .islands::after, .ideas::before {
   content: ""; position: absolute; left: 0; width: 100%; height: clamp(10px, 1.6vw, 28px); background: var(--paper);
   clip-path: polygon(0 27%,7% 41%,14% 12%,25% 28%,35% 64%,43% 46%,59% 24%,64% 30%,72% 15%,88% 40%,94% 36%,100% 18%,100% 100%,0 100%);
 }
-.islands::before { bottom: calc(100% - 1px) }
+.islands::before, .ideas::before { bottom: calc(100% - 1px) }
 .islands::after { top: calc(100% - 1px); transform: rotate(180deg) }
 .islands h2, .islands h3 { color: var(--ink) }
 .islands h2, .download h2, .gallery h2 { text-align: center }
@@ -246,6 +246,43 @@ code { font: .94em/1.5 Consolas, monospace; overflow-wrap: anywhere; user-select
 .updates article a { display: inline-block }
 .updates time { font-variant-numeric: tabular-nums; color: var(--sun); font-size: 16px }
 .updates time + p { margin-top: 5px }
+.ideas {
+  position: relative; background: var(--paper); color: var(--ink);
+  padding: clamp(52px, 6vw, 96px) 0; color-scheme: light; caret-color: var(--pine);
+}
+.ideas :is(h2,h3) { color: var(--ink) }
+.ideas :focus-visible { outline: 3px solid var(--rust); outline-offset: 4px; box-shadow: none }
+.idea-grid { display: grid; grid-template-columns: 1fr 1.15fr; gap: 48px clamp(36px,8vw,130px) }
+.idea-grid > * { min-width: 0 }
+.ask p { max-width: 39ch }
+.ask img { width: min(94%, 370px); margin: clamp(12px, 2vw, 28px) auto 0; transform: rotate(-6deg); filter: drop-shadow(0 14px 12px #572e1226) }
+.letter { display: flex; align-items: stretch; flex-direction: column }
+.letter label { margin: 13px 0 7px; font-size: 16px; font-weight: 600 }
+.letter h3 { margin-bottom: 4px }
+.letter :is(input,textarea) {
+  display: block; width: 100%; color: var(--ink); background: #fffaeb; font: 400 17px/1.48 "Golos Text", Arial, sans-serif;
+  padding: 12px 15px; border: 1.5px solid #6c8374; border-radius: 3px;
+}
+.letter input[type="hidden"] { display: none }
+.letter :is(input,textarea)::placeholder { color: #536763; opacity: 1 }
+.letter textarea { resize: vertical; min-height: 120px }
+.letter p, .board-status { font-size: 15px; color: #364d48; margin: 14px 0 18px; line-height: 1.5 }
+.send-idea { --paint: var(--pine); color: var(--paper); align-self: flex-start; font-weight: 600; font-size: 17px; padding: 14px 22px 14px 27px; gap: 10px }
+.send-idea span { background: var(--paint); transition: background-color .15s }
+.send-idea svg { width: 18px; height: 18px }
+.send-idea:hover { --paint: var(--ink) }
+.board { grid-column: 1 / -1; padding-top: 36px; border-top: 1px solid #175b5566; text-align: center }
+.board p { margin-inline: auto; text-wrap: balance }
+.board a, .load-ideas { color: #12534d; font-weight: 600; text-underline-offset: .25em }
+.board a:is(:hover,:focus-visible), .load-ideas:is(:hover,:focus-visible) { color: var(--rust) }
+.load-ideas, .all-ideas { margin: 12px 15px 0; text-decoration: underline; text-decoration-thickness: 1px; min-height: 46px; font-size: 16px; display: inline-flex; align-items: center }
+.board-status:empty { display: none }
+.board-status:not(:empty) { margin: 14px auto 0; color: var(--rust); font-size: 17px; font-weight: 500 }
+#wish-list { list-style: none; padding: 0; margin: 22px auto 0; max-width: 780px; text-align: left }
+#wish-list a { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 54px; padding: 12px 0; border-top: 1px solid #175b5544; text-decoration: none }
+#wish-list a:hover bdi { text-decoration: underline }
+#wish-list bdi { min-width: 0; overflow-wrap: anywhere }
+#wish-list small { flex: 0 0 auto; font-size: 15px; font-weight: 500; color: var(--rust) }
 footer { background: var(--deep) }
 .foot { padding: 28px 0 max(28px,env(safe-area-inset-bottom)); display: flex; flex-wrap: wrap; align-items: center; gap: 8px 36px; font-size: 16px }
 .foot > a { display: inline-flex; align-items: center; min-height: 44px }
@@ -306,7 +343,7 @@ html:has(#viewer[open]) { overflow: hidden }
 }
 @media (max-width: 1070px) {
   .mast-inner { grid-template-columns: auto 1fr auto; gap: 20px; font-size: 15px }
-  .mast nav { justify-content: center; gap: 22px }
+  .mast nav { justify-content: center; gap: clamp(14px,1.9vw,21px) }
   .split { gap: 38px }
   .note img { width: min(94%, 290px) }
   .routes .route { grid-template-columns: 1.35fr 1fr; gap: 4% }
@@ -345,6 +382,10 @@ html:has(#viewer[open]) { overflow: hidden }
   .systems { gap: 36px }
   .foot { gap: 8px 24px; justify-content: space-between }
   .foot .brand { width: 100% }
+  .idea-grid { grid-template-columns: 1fr; gap: 32px; max-width: 620px }
+  .ask { display: grid; grid-template-columns: 1fr minmax(100px,28%); column-gap: 12px; align-items: center }
+  .ask h2 { grid-column: 1 / -1 }
+  .ask img { width: 100%; margin: 0 }
 }
 @media (max-width: 640px) {
   :root { --edge: clamp(18px, 5.5vw, 32px) }
@@ -379,6 +420,12 @@ html:has(#viewer[open]) { overflow: hidden }
   .systems p + p { font-size: 15px }
   .foot { font-size: 15px; gap: 4px 22px }
   .foot .brand { font-size: 24px }
+  .ask { grid-template-columns: 1fr 25%; gap: 10px 0 }
+  .ask h2 { grid-column: 1; margin: 0 }
+  .ask img { grid-area: 1 / 2 }
+  .ask p { grid-column: 1 / -1; max-width: none }
+  .send-idea { align-self: stretch; padding-inline: 16px; font-size: 16px }
+  .load-ideas, .all-ideas { margin: 8px 10px 0 }
   .show { width: 100vw }
   .shot { width: 100vw; height: min(56.25vw, 100dvh - 180px) }
 }

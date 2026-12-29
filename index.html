@@ -23,8 +23,8 @@
   <link rel="preload" href="media/baikal.webp" as="image" fetchpriority="high">
   <link rel="preload" href="fonts/golos-ru.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="font.css">
-  <link rel="stylesheet" href="lake.css?v=200-3">
-  <script defer src="lake.js?v=200-2"></script>
+  <link rel="stylesheet" href="lake.css?v=200-4">
+  <script defer src="lake.js?v=200-4"></script>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -65,6 +65,7 @@
         <a href="#gallery">Скриншоты</a>
         <a href="#install">Установка</a>
         <a href="#updates">Обновления</a>
+        <a href="#ideas">Идеи</a>
       </nav>
       <a class="nav-download stroke" href="#download"><svg aria-hidden="true"><use href="#i-load"/></svg> Скачать игру</a>
       <button class="menu" type="button" aria-controls="nav" aria-expanded="false" aria-label="Открыть меню" hidden><span></span><span></span><span></span></button>
@@ -298,10 +299,38 @@
         </details>
       </div>
     </section>
+    <section class="ideas" id="ideas" aria-labelledby="ideas-title">
+      <div class="wrap idea-grid">
+        <div class="ask">
+          <h2 id="ideas-title">Идеи игроков</h2>
+          <p>Рыба-тапок в Байкале уже есть. А кого ты хочешь поймать? Предложи новую рыбу, место для причала или то, чего тебе не хватает в общем рейсе.</p>
+          <img width="420" height="242" src="media/tapok.webp" alt="Рыба-тапок с плавниками и цветком на боку" loading="lazy">
+        </div>
+        <form class="letter" method="get" action="https://github.com/matphedrone/baikal-game/issues/new" target="_blank" rel="noopener noreferrer" aria-labelledby="letter-title">
+          <h3 id="letter-title">Предложить идею</h3>
+          <input type="hidden" name="template" value="idea.yml">
+          <label for="subject">Как назовём?</label>
+          <input id="subject" name="title" maxlength="70" required pattern=".*\S.*" placeholder="Короткое название идеи">
+          <label for="wish">Как это будет работать?</label>
+          <textarea id="wish" name="wish" rows="4" maxlength="360" required placeholder="Расскажи, что изменится в игре и зачем это нужно"></textarea>
+          <p id="public-note">Черновик откроется на GitHub в новой вкладке и может сохраниться в истории браузера. Все увидят идею после твоего входа и подтверждения публикации. Не указывай личные данные и коды комнат.</p>
+          <button type="submit" class="stroke send-idea" aria-describedby="public-note"><span>Продолжить на GitHub</span><svg aria-hidden="true"><use href="#i-next"/></svg></button>
+        </form>
+        <div class="board">
+          <h3>Что предлагают игроки</h3>
+          <p>Если кто-то уже предложил похожее, открой обсуждение и поставь реакцию <span role="img" aria-label="палец вверх">👍</span> под первым сообщением на GitHub.</p>
+          <button class="load-ideas" type="button" aria-controls="wish-list" hidden>Показать идеи</button>
+          <p class="board-status" role="status"></p>
+          <ul id="wish-list" hidden></ul>
+          <a class="all-ideas" href="https://github.com/matphedrone/baikal-game/issues?q=is%3Aissue%20is%3Aopen%20label%3Aenhancement%20sort%3Areactions-%2B1-desc" target="_blank" rel="noopener noreferrer">Все идеи на GitHub</a>
+        </div>
+      </div>
+    </section>
   </main>
   <footer>
     <div class="foot wrap">
       <a class="brand" href="#top"><img src="media/icon.png" width="56" height="56" alt="">Байкал. Клёва не будет</a>
+      <a href="#ideas">Идеи игроков</a>
       <a href="privacy.html">Политика конфиденциальности</a>
       <a href="#top">Наверх</a>
     </div>

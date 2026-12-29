@@ -191,3 +191,71 @@ if (typeof viewer.showModal === 'function') {
     start = null;
   }, {passive:true});
 }
+
+// Drafts stay on the page until the player chooses to open GitHub.
+const wish = $('#wish');
+wish.addEventListener('input', () => {
+  wish.setCustomValidity(wish.value && !wish.value.trim() ? 'Расскажи о своей идее.' : '');
+});
+const loadIdeas = $('.load-ideas');
+const wishList = $('#wish-list');
+const boardStatus = $('.board-status');
+loadIdeas.hidden = false;
+let loaded = false;
+loadIdeas.addEventListener('click', async () => {
+  if (loaded) {
+    const show = loadIdeas.getAttribute('aria-expanded') !== 'true';
+    loadIdeas.setAttribute('aria-expanded', String(show));
+    wishList.hidden = !show || !wishList.children.length;
+    boardStatus.hidden = !show;
+    loadIdeas.textContent = show ? 'Скрыть список' : 'Показать идеи';
+    return;
+  }
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), 9000);
+  loadIdeas.disabled = true;
+  boardStatus.textContent = 'Загружаем открытые предложения…';
+  try {
+    const res = await fetch('https://api.github.com/repos/matphedrone/baikal-game/issues?state=open&labels=enhancement&per_page=100&sort=created&direction=desc', {
+      signal: controller.signal, credentials: 'omit', referrerPolicy: 'no-referrer',
+      headers: {Accept:'application/vnd.github+json'}
+    });
+    if (!res.ok) throw new Error('Unavailable');
+    const items = await res.json();
+    if (!Array.isArray(items)) throw new Error('Bad response');
+    const votes = item => Math.max(0, Number(item.reactions?.['+1']) || 0);
+    const ideas = items.filter(item => !item.pull_request && Number.isSafeInteger(item.number)
+      && item.number > 0 && typeof item.title === 'string' && item.title.trim());
+    ideas.sort((a,b) => votes(b)-votes(a) || b.number-a.number);
+    const entries = document.createDocumentFragment();
+    for (const idea of ideas.slice(0,5)) {
+      const li = document.createElement('li');
+      const a = document.createElement('a');
+      const title = document.createElement('bdi');
+      const count = document.createElement('small');
+      a.href = 'https://github.com/matphedrone/baikal-game/issues/' + idea.number;
+      a.rel = 'ugc noopener noreferrer';
+      a.target = '_blank';
+      const text = idea.title.replace(/^\[Идея\]\s*/i, '').replace(/[\u202a-\u202e\u2066-\u2069]/g, '').trim();
+      title.textContent = text ? (text.length > 120 ? text.slice(0,117) + '…' : text) : 'Идея №' + idea.number;
+      count.textContent = 'Голосов ' + votes(idea);
+      a.append(title, count);
+      li.append(a);
+      entries.append(li);
+    }
+    wishList.replaceChildren(entries);
+    wishList.hidden = !ideas.length;
+    boardStatus.textContent = !ideas.length
+      ? 'Пока нет открытых предложений. Оставь первое!'
+      : ideas.length > 5 ? 'Пять идей с наибольшей поддержкой среди недавних предложений' : 'Открытые предложения';
+    loaded = true;
+    loadIdeas.textContent = 'Скрыть список';
+    loadIdeas.setAttribute('aria-expanded','true');
+  } catch {
+    boardStatus.textContent = 'Не удалось получить список. Можно открыть все идеи на GitHub.';
+    loadIdeas.textContent = 'Попробовать ещё раз';
+  } finally {
+    clearTimeout(timer);
+    loadIdeas.disabled = false;
+  }
+});
