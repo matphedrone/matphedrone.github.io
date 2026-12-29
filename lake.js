@@ -145,7 +145,25 @@ if (typeof viewer.showModal === 'function') {
       viewer.showModal();
     });
   });
-  $('.close').addEventListener('click', () => viewer.close());
+  const closeButton = $('.close');
+  closeButton.addEventListener('click', () => viewer.close());
+  // A rotation immediately after a swipe can suppress the synthetic click.
+  // Only accept a single short movement that starts and ends on the cross.
+  let closeStart;
+  closeButton.addEventListener('touchstart', e => {
+    closeStart = e.touches.length === 1 ? e.touches[0] : null;
+  }, {passive:true});
+  closeButton.addEventListener('touchcancel', () => { closeStart = null; });
+  closeButton.addEventListener('touchend', e => {
+    const first = closeStart;
+    closeStart = null;
+    if (!first || e.touches.length || !e.cancelable) return;
+    const last = e.changedTouches[0];
+    if (Math.hypot(last.clientX - first.clientX, last.clientY - first.clientY) > 10) return;
+    if (!closeButton.contains(document.elementFromPoint(last.clientX, last.clientY))) return;
+    e.preventDefault();
+    viewer.close();
+  }, {passive:false});
   $('.prev').addEventListener('click', () => display(visible-1));
   $('.next').addEventListener('click', () => display(visible+1));
   viewer.addEventListener('close', () => trigger?.focus({preventScroll:true}));

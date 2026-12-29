@@ -23,8 +23,8 @@
   <link rel="preload" href="media/baikal.webp" as="image" fetchpriority="high">
   <link rel="preload" href="fonts/golos-ru.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="font.css">
-  <link rel="stylesheet" href="lake.css">
-  <script defer src="lake.js"></script>
+  <link rel="stylesheet" href="lake.css?v=200-2">
+  <script defer src="lake.js?v=200-2"></script>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -74,6 +74,7 @@
     <section class="intro" aria-labelledby="name">
       <h1 id="name"><span class="sr">Байкал. Клёва не будет</span>
         <img src="media/baikal.webp" width="2202" height="1012" alt="" fetchpriority="high">
+        <span class="banks" aria-hidden="true"></span>
       </h1>
       <div class="invitation">
         <p>Рыбалка и охота на&nbsp;чудовищ <span>для 1–4&nbsp;игроков</span></p>
@@ -103,54 +104,54 @@
       <div class="wrap">
         <h2 id="islands-name">Пять островов, пятьдесят рыб</h2>
         <p class="lead">Возьми карту, выбери причал и проложи курс. У каждого берега есть своё место для редкого улова.</p>
-        <nav class="tabs" aria-label="Выбери остров">
+        <div class="tabs" role="navigation" aria-label="Выбери остров">
           <a href="#fishers">Рыбацкий</a>
           <a href="#cliffs">Скалистый</a>
           <a href="#camp">Заброшенный</a>
           <a href="#frost">Ледяной</a>
           <a href="#sector">Запретный</a>
-        </nav>
+        </div>
         <div class="routes">
-          <article id="fishers">
+          <div class="route" id="fishers">
             <img class="coast" src="media/rybatskiy.webp" width="1280" height="720" alt="Рыбацкий посёлок и лодки у причала" loading="lazy">
             <div class="note">
               <img src="media/omul.webp" alt="" width="420" height="242" loading="lazy">
               <h3>Омуль-переросток</h3>
               <p>На Рыбацком найди водяное колесо. Насади мормыша и брось в пену под лопастями.</p>
             </div>
-          </article>
-          <article id="cliffs">
+          </div>
+          <div class="route" id="cliffs">
             <img class="coast" src="media/skalistiy.webp" width="1280" height="720" alt="Подвесной мост к маяку на Скалистом" loading="lazy">
             <div class="note">
               <img src="media/sig.webp" alt="" width="420" height="242" loading="lazy">
               <h3>Алмазный сиг</h3>
               <p>На Скалистом иди к водопаду. Выбери мушку и забрось её в пену на 18 метров или дальше.</p>
             </div>
-          </article>
-          <article id="camp">
+          </div>
+          <div class="route" id="camp">
             <img class="coast" src="media/zabroshenniy.webp" width="1280" height="720" alt="Полузатопленное судно у Заброшенного" loading="lazy">
             <div class="note">
               <img src="media/tapok.webp" alt="" width="420" height="242" loading="lazy">
               <h3>Рыба-тапок</h3>
               <p>На Заброшенном у старого крана лови на живца. Подгадай заброс к моменту, когда магнит опустится к воде.</p>
             </div>
-          </article>
-          <article id="frost">
+          </div>
+          <div class="route" id="frost">
             <img class="coast" src="media/ledyanoi.webp" width="1280" height="720" alt="Нерпы греются на льдине рядом с лодкой" loading="lazy">
             <div class="note">
               <img src="media/pelmen.webp" alt="" width="420" height="242" loading="lazy">
               <h3>Золотой пельмень</h3>
               <p>На Ледяном найди лунку у труб. Насади червя и опусти снасть под лёд. С берега забрасывай не дальше 12 метров.</p>
             </div>
-          </article>
-          <article id="sector">
+          </div>
+          <div class="route" id="sector">
             <img class="coast" src="media/zapretniy.webp" width="1280" height="720" alt="Светящиеся ворота лаборатории на Запретном" loading="lazy">
             <div class="note">
               <img src="media/shuka.webp" alt="" width="420" height="242" loading="lazy">
               <h3>Проклятая щука</h3>
               <p>У Запретного следи за импульсным маяком. Забрось живца так, чтобы он коснулся воды во время вспышки.</p>
             </div>
-          </article>
+          </div>
         </div>
       </div>
     </section>
